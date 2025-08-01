@@ -102,7 +102,7 @@ ui.modules_1_tcga_03 = function(id){
         )
     )
     fluidPage(
-        style = "height:600px",
+        wellPanel(style = "height:725px",
         box(main_ui,
             width = 5,
             solidHeader = TRUE,
@@ -121,12 +121,13 @@ ui.modules_1_tcga_03 = function(id){
             background = "gray",
             collapsible = FALSE,
             style = "height:600px",
-            footer = "TIPs: Pull the sidebar to adjsut plot parameters or download results through the top-right widget.",
+            footer = "TIPs: Pull the sidebar to adjust plot parameters or download results through the top-right widget.",
             sidebar = boxSidebar(
                         id = ns("sidebar"),
                         width = 50,
                         side_ui
             )
+        )
         )
     )
 }
@@ -140,6 +141,8 @@ server.modules_1_tcga_03 = function(input, output, session){
     mol_info_2 = callModule(mol_quick_select_Server, "id_2", "tcga")
 
     plot_func <- eventReactive(input$search_bttn, {
+        id <- showNotification(h3("The task is running..."), duration = NULL, closeButton = FALSE, type = "message")
+        on.exit(removeNotification(id), add = TRUE)  #reactive语句执行完毕时，运行remove命令
         p <- vis_gene_cor_cancer(
             Gene1 = mol_info_1$molecule(),
             Gene2 = mol_info_2$molecule(),
@@ -152,6 +155,7 @@ server.modules_1_tcga_03 = function(input, output, session){
             color = input$color,
             alpha = input$alpha
         )
+        if(is.null(p)){return(NULL)}
         p <- p + themes_list[[input$theme]] +
                 theme(text = element_text(size = 20),
                     legend.position = "none")

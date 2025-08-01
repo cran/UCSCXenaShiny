@@ -216,7 +216,7 @@ server.modules_ga_dim_distribution <- function(
     show_table <- selected_database_add_url_and_phenotype()
     selectInput(
       inputId = ns("ga_data2_id"),
-      label = "Select dataset for DR(Dimension Reduction):",
+      label = "Select dataset for DR(Dimensionality reduction):",
       choices = c("NONE", unique(show_table$XenaDatasets)),
       selected = "NONE",
       multiple = FALSE
@@ -234,8 +234,8 @@ server.modules_ga_dim_distribution <- function(
       } else {
         # !!Assume a dense matrix dataset is selected
         return(list(
-          all = if (is.null(custom_file$fData)) all_preload_identifiers else
-            unique(c(custom_file$fData[[1]], all_preload_identifiers)),
+          all = if (is.null(custom_file$fData)) unique(all_preload_identifiers) else
+            unique(c(custom_file$fData[[1]], unique(all_preload_identifiers))),
           selected = c("TP53", "PTEN", "KRAS")
         ))
       }

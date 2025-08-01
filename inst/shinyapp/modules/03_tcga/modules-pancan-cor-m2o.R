@@ -86,7 +86,7 @@ ui.modules_pancan_cor_m2o = function(id) {
 					                   content = "analyze_cor_3"),  
 
 					h4(strong("S3.1 Set analysis parameters")), 
-					selectInput(ns("cor_method"),"Correlation method:",choices = c("pearson", "spearman")),
+					selectInput(ns("cor_method"),"Correlation method:",choices = c("spearman","pearson"), selected="Spearman"),
 					shinyWidgets::actionBttn(
 						ns("cal_batch_cor"), "Run",
 				        style = "gradient",
@@ -213,7 +213,7 @@ server.modules_pancan_cor_m2o = function(input, output, session) {
 				xy_data = x_datas %>%
 					dplyr::filter(x_id == L3_x) %>%
 					dplyr::inner_join(y_data) %>% as.data.frame()
-				if(nrow(na.omit(xy_data))==0){return(c(NaN, NaN))}
+				if(nrow(na.omit(xy_data))<3){return(c(NaN, NaN))}
 			    cor_obj = cor.test(xy_data[,"x_value"],xy_data[,"y_value"],
 			                       method = input$cor_method)
 			    incProgress(1 / length(L3s_x()), detail = paste0("(Finished ",i,"/",length(L3s_x()),")"))

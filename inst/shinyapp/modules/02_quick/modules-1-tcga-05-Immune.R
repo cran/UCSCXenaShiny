@@ -8,9 +8,9 @@ ui.modules_1_tcga_05 = function(id){
         h4("3. Select TIL cell types"),
         selectInput(
             ns("immune_sig"), NULL,
-            choices = "Cibersort",
-            selected = c("Yasin", "Wolf", "Attractors", "ICR", 
-                         "c7atoms", "Bindea", "Cibersort")
+            choices = c("Yasin", "Wolf", "Attractors", "ICR", 
+                         "c7atoms", "Bindea", "Cibersort"),
+            selected = "Cibersort"
         ),
         h4("4. Select correlation method"),
         awesomeRadio(
@@ -73,7 +73,7 @@ ui.modules_1_tcga_05 = function(id){
         )
     )
     fluidPage(
-        style = "height:600px",
+        wellPanel(style = "height:725px",
         box(main_ui,
             width = 5,
             solidHeader = TRUE,
@@ -92,12 +92,13 @@ ui.modules_1_tcga_05 = function(id){
             background = "gray",
             collapsible = FALSE,
             style = "height:600px",
-            footer = "TIPs: Pull the sidebar to adjsut plot parameters or download results through the top-right widget.",
+            footer = "TIPs: Pull the sidebar to adjust plot parameters or download results through the top-right widget.",
             sidebar = boxSidebar(
                         id = ns("sidebar"),
                         width = 50,
                         side_ui
             )
+        )
         )
     )
 }
@@ -109,6 +110,8 @@ server.modules_1_tcga_05 = function(input, output, session){
     mol_info = callModule(mol_quick_select_Server, "id", "tcga")
 
     plot_func <- eventReactive(input$search_bttn, {
+        id <- showNotification(h3("The task is running..."), duration = NULL, closeButton = FALSE, type = "message")
+        on.exit(removeNotification(id), add = TRUE)  #reactive语句执行完毕时，运行remove命令
         p <- vis_gene_immune_cor(
             Gene = mol_info$molecule(),
             data_type = mol_info$profile(),

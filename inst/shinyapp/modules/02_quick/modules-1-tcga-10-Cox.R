@@ -3,7 +3,7 @@ ui.modules_1_tcga_10 = function(id){
 
     main_ui = tagList(
         mol_quick_select_UI(ns("id"), "tcga", 
-            c("mRNA","transcript","methylation","miRNA","protein", "cnv")),
+            c("mRNA","transcript","methylation","miRNA","protein", "cnv", "mutation")),
         
         h4("3. Select TCGA endpoint type"),
         selectInput(ns("measure"), NULL,c("OS", "DSS", "DFI", "PFI")),
@@ -58,7 +58,7 @@ ui.modules_1_tcga_10 = function(id){
         )
     )
     fluidPage(
-        style = "height:600px",
+        wellPanel(style = "height:725px",
         box(main_ui,
             width = 5,
             solidHeader = TRUE,
@@ -77,12 +77,13 @@ ui.modules_1_tcga_10 = function(id){
             background = "gray",
             collapsible = FALSE,
             style = "height:600px",
-            footer = "TIPs: Pull the sidebar to adjsut plot parameters or download results through the top-right widget.",
+            footer = "TIPs: Pull the sidebar to adjust plot parameters or download results through the top-right widget.",
             sidebar = boxSidebar(
                         id = ns("sidebar"),
                         width = 50,
                         side_ui
             )
+        )
         )
     )
 
@@ -98,13 +99,16 @@ server.modules_1_tcga_10 = function(input, output, session){
 
 
     plot_func = eventReactive(input$search_bttn, {
+        id <- showNotification(h3("The task is running..."), duration = NULL, closeButton = FALSE, type = "message")
+        on.exit(removeNotification(id), add = TRUE)  #reactive语句执行完毕时，运行remove命令
+
         p <- vis_unicox_tree(
             Gene = mol_info$molecule(),
             measure = input$measure,
-            threshold = 0.5,
             data_type = mol_info$profile(),
             values = c(input$first_col, input$second_col, input$third_col)
         )
+        if(is.null(p)){return(NULL)}
         pdata <- p$data %>% 
             as.data.frame() %>%
             dplyr::select(cancer, measure, n_contrast, n_ref, beta, HR_log, lower_95_log, upper_95_log, Type, p.value)

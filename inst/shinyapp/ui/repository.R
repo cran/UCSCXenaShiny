@@ -16,13 +16,13 @@ ui.page_repository <- function() {
         shinyWidgets::prettyCheckboxGroup("hubs_text", "Active Data Hub:",
           choiceNames = c(
             "UCSC Public", "TCGA",
-            "GDC", "ICGC",
+            "GDC", "GDC V8", "ICGC",
             "Pan-Cancer Atlas", "TOIL",
             "Treehouse", "PCAWG",
             "ATAC-seq", "Single Cell"
           ),
           choiceValues = c(
-            "publicHub", "tcgaHub", "gdcHub", "icgcHub", "pancanAtlasHub",
+            "publicHub", "tcgaHub", "gdcHub", "gdcHubV18", "icgcHub", "pancanAtlasHub",
             "toilHub", "treehouseHub", "pcawgHub", "atacseqHub", "singlecellHub"
           ),
           selected = "gdcHub",

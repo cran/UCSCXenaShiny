@@ -55,7 +55,7 @@ ui.modules_2_pcawg_04 = function(id){
         )
     )
     fluidPage(
-        style = "height:600px",
+        wellPanel(style = "height:725px",
         box(main_ui,
             width = 5,
             solidHeader = TRUE,
@@ -74,12 +74,13 @@ ui.modules_2_pcawg_04 = function(id){
             background = "gray",
             collapsible = FALSE,
             style = "height:600px",
-            footer = "TIPs: Pull the sidebar to adjsut plot parameters or download results through the top-right widget.",
+            footer = "TIPs: Pull the sidebar to adjust plot parameters or download results through the top-right widget.",
             sidebar = boxSidebar(
                         id = ns("sidebar"),
                         width = 50,
                         side_ui
             )
+        )
         )
     )
 }
@@ -90,10 +91,11 @@ server.modules_2_pcawg_04 = function(input, output, session){
     mol_info = callModule(mol_quick_select_Server, "id", "pcawg")
 
     plot_func = eventReactive(input$search_bttn, {
+        id <- showNotification(h3("The task is running..."), duration = NULL, closeButton = FALSE, type = "message")
+        on.exit(removeNotification(id), add = TRUE)  #reactive语句执行完毕时，运行remove命令
         p <- vis_pcawg_unicox_tree(
             Gene = mol_info$molecule(),
             measure = "OS",
-            threshold = 0.5,
             data_type = mol_info$profile(),
             values = c(input$first_col, input$second_col, input$third_col)
         )
