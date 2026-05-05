@@ -1,11 +1,12 @@
-87e2596037c47bac911112f0b38b0dae *DESCRIPTION
-3dc0069a8f275bba9436c4a19eaf91ed *NAMESPACE
-ecd6b125832bfb98b9eb8812901f8b5b *NEWS.md
+ccb132130291ea685bd38177a8327fd0 *DESCRIPTION
+d1a8e78d2e38dfe1a8b61ce7feacfae1 *NAMESPACE
+4f23e9ebd2e7561bddde74e03c4b29f4 *NEWS.md
 f47699eb64eaec2eac259d5e15cfcf2a *R/GeomSplitViolin.R
 6d60cab38a22793d38ed2dd18ec9baf6 *R/analyze_gene_drug_response.R
 625573f0e11c7e76850cf1d8bd4534a6 *R/ccle.R
 e7f0746f788ac74294938736c7cd60dd *R/data.R
 7c4fbd74cfd9dd25e1f938d937ec2306 *R/ezcor.R
+f389695c1f9653e79d5a7050beba7283 *R/get_nonomics_value.R
 006f6cebac0745b6c6d70d8c973d709b *R/get_pancan_value.R
 fa5b0c1ae0a42b8998d5ad656226534c *R/get_pcawg_value.R
 c4f38fae7959350b8a1eec95de411cc1 *R/globalVariables.R
@@ -32,8 +33,8 @@ be958ca9df9fdebf7adf775164a638f2 *R/vis_pcawg_value.R
 23aa6693fb6221f3d796710b6078c8d3 *R/vis_toil_Mut.R
 681993d9bb379d56b0f11c06b80eaeeb *R/xenashiny.R
 8166ff55436255b7bdc5a261e9863703 *R/zzz.R
-a2192568ac28180f976fdb35aae9b32d *README.md
-75ee73666fe8d56cb2cebf26376b2c59 *build/vignette.rds
+2ac850b08f94cd85e56751554dfa4351 *README.md
+b001bbbc2baed4d037f6f02943e5e870 *build/vignette.rds
 ab564de8f0372b34ec4d52309202b7bd *data/TCGA.organ.rda
 7b093e5cf5df008034fee97642d35d05 *data/ccle_absolute.rda
 89070400260c0b4cd5924131dd145d45 *data/ccle_info.rda
@@ -51,7 +52,7 @@ aae7ec6f56495534a63dba97dd777e2b *data/tcga_gtex.rda
 148ab8d33cbaa5ba3a537e934ae212d5 *data/toil_info.rda
 353b764106babe9f3ac238e02764815d *inst/doc/api.R
 aed092acb187e5f6d1c97a9140056dc5 *inst/doc/api.Rmd
-77fb7bf3d1efe634db603fd429d6b18d *inst/doc/api.html
+0a576607509767785e24081f434edc89 *inst/doc/api.html
 d4ccdc90dde78aaa7a7d8522ddd34b84 *inst/extdata/XenaInfo.RData
 cdb4bc8369cd5f1bef2a24794f43be98 *inst/modules_apps/app.R
 64ac64217174311b5d6f2cf00303989f *inst/modules_apps/simple_module_from_rstudio.R
@@ -103,8 +104,8 @@ b9d026b3063e83c6b5d3e1c98afc3456 *inst/shinyapp/modules/02_quick/modules-2-pcawg
 5d30e74179ef5a0a6e469f526777edd1 *inst/shinyapp/modules/02_quick/modules-2-pcawg-04-Cox.R
 72846011b8baf38b6f2c40fefb37da86 *inst/shinyapp/modules/02_quick/modules-3-ccle-01-Dist.R
 48a624fff9a56c6e288f708d91ffeca9 *inst/shinyapp/modules/02_quick/modules-3-ccle-02-Cor.R
-d7db32d1008c8a5a0598751fe0eaabe7 *inst/shinyapp/modules/02_quick/modules-3-ccle-03-DrugT.R
-5b51137443e3f8115d38c63c7867233a *inst/shinyapp/modules/02_quick/modules-3-ccle-04-DrugR.R
+ea9350f93ad9b6c17682f8503695217e *inst/shinyapp/modules/02_quick/modules-3-ccle-03-DrugT.R
+42e005d45f5a38a2a22d4c1a3df3d262 *inst/shinyapp/modules/02_quick/modules-3-ccle-04-DrugR.R
 ed2cee5f7873d9530ee83af9e6490ada *inst/shinyapp/modules/02_quick/modules-z-quick-mol-select.R
 40969a59f6774dabe483ceee9e2efbb9 *inst/shinyapp/modules/03_tcga/modules-pancan-comp-m2o.R
 71fa8b34d4e7406e696094a61313cdc2 *inst/shinyapp/modules/03_tcga/modules-pancan-comp-o2m.R
@@ -151,7 +152,7 @@ d7217c49464760b66fa14ffe06af4e8f *inst/shinyapp/modules/07_PharmacoGenomics/Stat
 d2ab8b140e3f4a5997284c5642759ca3 *inst/shinyapp/modules/08_other_page/modules-z-download-2-dataset.R
 2c786c25cd1965430f70dad3d63e94fb *inst/shinyapp/modules/08_other_page/modules-z-help-id.R
 ed8198b4827f301b7bb6deb0846b14cf *inst/shinyapp/server/general-analysis.R
-a33d8f2ea966bf640d61d08f33c793f3 *inst/shinyapp/server/global.R
+68b329da9893e34099c7d8ad5cb9c940 *inst/shinyapp/server/global.R
 d9d856af1e1190e48073e509ca4fb341 *inst/shinyapp/server/home.R
 a9a407822f27f88688032baa1dd0de31 *inst/shinyapp/server/modules.R
 4e6daec269ca0d0cafeac67b8310bc94 *inst/shinyapp/server/repository.R
@@ -168,7 +169,7 @@ b351967321d2f607acb0384eda587cb6 *inst/shinyapp/ui/chooser.R
 efb87aae4de965e6c288b9a40b158534 *inst/shinyapp/ui/developers.R
 7db8a73429fe72c8707e2fa321362a3d *inst/shinyapp/ui/footer.R
 d66ca8fa9d86a0e697671849ca28b080 *inst/shinyapp/ui/general-analysis.R
-2e15d3bdac243fb5fde4a6d087b21375 *inst/shinyapp/ui/global.R
+913095e7f2cbe31f6eb61517e152c0f7 *inst/shinyapp/ui/global.R
 258f359f34b7058aa57e5e9fafdb7662 *inst/shinyapp/ui/help.R
 ad03130a23f1942038e0633d0b90ff40 *inst/shinyapp/ui/home.R
 f6759b0987f65793d9452465a78aef7f *inst/shinyapp/ui/link2advanced.R
@@ -178,7 +179,7 @@ c9c72090cca4a43e7178df4234e2a5ac *inst/shinyapp/ui/pancan-analysis-tpc.R
 aca40ec3d4e19176afbb7442d3163483 *inst/shinyapp/ui/repository.R
 0bb56d8ccd8eff3d387ec5527d6c913e *inst/shinyapp/utils_appdata.R
 4ab1f12dffb1f9132f7db41c8b6944bf *inst/shinyapp/utils_func.R
-d92399aeb799f0e01e0910c383ec9de4 *inst/shinyapp/utils_pkgs.R
+850b42e4d7cc53f0590a54c9bd56a9b8 *inst/shinyapp/utils_pkgs.R
 1eeb34449f49126896496827b3052f99 *inst/shinyapp/utils_plot.R
 4447a013b78ff15dcec69ef63ce2b049 *inst/shinyapp/www/20210708184045.png
 cb2de225e6028dbcaa5b36f01c80b922 *inst/shinyapp/www/Quick_guide.pdf
@@ -235,6 +236,7 @@ fa9ee497f209ed612cde0a3de0a6e466 *man/app_run.Rd
 83079910926676c5b6d353a7801da543 *man/ezcor.Rd
 eec904046f915637982fdd54b68f5d90 *man/ezcor_batch.Rd
 c094c5497fb8b109e697af74b43d9d39 *man/ezcor_partial_cor.Rd
+7205ecee08990efb6e0fec4785ca9b15 *man/get_nonomics_value.Rd
 58c052341dd718021f308f362abc795d *man/get_pancan_value.Rd
 de907a1836ad086b9cd28a4ccedfd237 *man/keep_cat_cols.Rd
 a66889949c166db761d9d276ecfa0793 *man/load_data.Rd
