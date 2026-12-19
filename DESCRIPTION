@@ -1,6 +1,6 @@
 Package: UCSCXenaShiny
 Title: Interactive Analysis of UCSC Xena Data
-Version: 2.2.1
+Version: 2.3.0
 Authors@R: c(
     person("Shixiang", "Wang", , "w_shixiang@163.com", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-9855-7357")),
@@ -36,8 +36,8 @@ VignetteBuilder: knitr
 Encoding: UTF-8
 LazyData: true
 NeedsCompilation: no
-RoxygenNote: 7.3.2
-Packaged: 2026-05-05 12:09:52 UTC; wsx
+RoxygenNote: 7.3.3
+Packaged: 2026-12-19 04:36:41 UTC; wsx
 Author: Shixiang Wang [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-9855-7357>),
   Shensuo Li [aut],
@@ -47,4 +47,4 @@ Author: Shixiang Wang [aut, cre] (ORCID:
   Yin Li [aut],
   Fei Zhao [aut]
 Repository: CRAN
-Date/Publication: 2026-05-05 14:14:38 UTC
+Date/Publication: 2026-12-19 16:00:02 UTC

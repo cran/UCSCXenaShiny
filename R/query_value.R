@@ -26,26 +26,25 @@
 query_molecule_value <- function(dataset, molecule, host = NULL) {
   has_signature <- grepl(" ", molecule)
   if (has_signature) {
-    fm <- parse(text = molecule)
-    ids <- all.vars(fm)
-    message("Querying multiple identifiers at the same time for genomic signature...")
-    message("IDs include ", paste(ids, collapse = ", "))
     tryCatch(
       {
+        fm <- parse(text = molecule)
+        ids <- all.vars(fm)
+        message("Querying multiple identifiers at the same time for genomic signature...")
+        message("IDs include ", paste(ids, collapse = ", "))
         values <- purrr::map(ids, ~ get_data(dataset, ., host = host))
         df <- as.data.frame(values %>% purrr::set_names(ids))
         colnames(df) <- ids
         sig_values <- eval(fm, envir = df)
         names(sig_values) <- rownames(df)
-        0L
+        if (length(sig_values) == 0) stop("The formula did not return any values.")
+        return(sig_values)
       },
       error = function(e) {
         warning("Query and evaluate failed, bad IDs or formula or data values.", immediate. = TRUE)
         return(NA)
       }
-    ) -> return_value
-    if (is.na(return_value)) sig_values <- NA
-    return(sig_values)
+    )
   } else {
     get_data(dataset, molecule, host = host)
   }
@@ -69,14 +68,13 @@ query_molecule_value <- function(dataset, molecule, host = NULL) {
   pcawg_miRNA = list(norm = "TMM"),
   pcawg_promoter = list(type = "relative"),
   pcawg_APOBEC = list(),
+  pcawg_mutation = list(),
   # CCLE
   ccle_mRNA = list(norm = "rpkm"),
   ccle_protein = list(),
   ccle_mutation = list(),
   ccle_cnv = list()
 )
-
-
 
 
 #' Query Single Identifier or Signature Value from Pan-cancer Database
@@ -236,7 +234,7 @@ query_value <- function(identifier,
       protein = get_ccle_protein_value,
       mutation = get_ccle_mutation_status,
       cnv = get_ccle_cn_value,
-      stop("Please choose one of c('mRNA','protein','mutation','cnv') for Toil database!")
+      stop("Please choose one of c('mRNA','protein','mutation','cnv') for CCLE database!")
     )
   } else if (database == "pcawg") {
     f <- switch(data_type,
@@ -245,9 +243,11 @@ query_value <- function(identifier,
       miRNA = get_pcawg_miRNA_value,
       promoter = get_pcawg_promoter_value,
       APOBEC = get_pcawg_APOBEC_mutagenesis_value,
-      stop("Please choose one of c('mRNA','fusion','miRNA','promoter','APOBEC') for Toil database!")
+      mutation = get_pcawg_mutation_status,
+      cnv = get_pcawg_cn_value,
+      stop("Please choose one of c('mRNA','fusion','miRNA','promoter','APOBEC','mutation','cnv') for PCAWG database!")
     )
   }
 
-  do.call(f, c(identifier, opt_pancan[[paste0(database, "_", data_type)]]))
+  do.call(f, c(list(identifier), opt_pancan[[paste0(database, "_", data_type)]]))
 }
